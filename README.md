@@ -61,6 +61,10 @@ If vLLM reports that prefix caching is not supported on the GPU, add `--no-prefi
 | Codebook | The codebook as parsed |
 | Run_Info | Model, date, counts, and the task instructions |
 
+**Level codes are not mutually exclusive.** Codes numbered as levels of one disclosure feature (for example
+Warning Specificity PL-A-2.1/2.2/2.3 or Assessor Independence R-B-23.1/23.2/23.3) may all be ticked for the same
+passage. The model is told to tick every level whose description fits.
+
 `rule_check` applies the codebook's "only tick if" rules (PL-B-4.2 needs PL-B-4.1, R-A-19.3 needs R-A-19.2,
 R-B-22.2 needs R-B-22.1) to the same supporting text and flags violations.
 `quote_check` reports whether the supporting text appears verbatim in the section (`exact`, `near`,

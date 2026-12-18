@@ -249,6 +249,7 @@ Rules:
 5. When a code's description says "only tick if <other code> is ticked", tick it only for supporting_text that also receives that other code.
 6. Reference lists, tables and figure captions are part of the card: code them when a code applies.
 7. If no code applies anywhere in the section, return an empty list.
+8. Codes numbered as levels of one feature (for example PL-A-2.1, PL-A-2.2 and PL-A-2.3, or R-B-23.1, R-B-23.2 and R-B-23.3) are not mutually exclusive. Tick every level whose description fits the supporting_text, even when that means more than one level for the same text.
 
 SECTION TEXT
 <<<SECTION
