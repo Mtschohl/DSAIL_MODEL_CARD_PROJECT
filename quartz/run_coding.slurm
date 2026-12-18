@@ -1,6 +1,9 @@
 #!/bin/bash
 # Submit from the repository root on Quartz:
 #   sbatch quartz/run_coding.slurm
+# Trial on two short cards first:
+#   RUN_NAME=trial sbatch quartz/run_coding.slurm --cards-only Gemini_2_0 Gemini_3_Pro
+# Extra arguments are passed to code_model_cards.py.
 #
 # Edit the --account line to your Slurm allocation (find it with: sacctmgr show assoc user=$USER).
 #SBATCH --job-name=mcard-coding
@@ -10,7 +13,7 @@
 #SBATCH --gpus-per-node=4
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=200G
-#SBATCH --time=12:00:00
+#SBATCH --time=24:00:00
 #SBATCH --output=output/slurm-%j.out
 #SBATCH --mail-type=END,FAIL
 
@@ -23,16 +26,18 @@ export HF_HOME=$SLATE/hf_cache
 export HF_HUB_OFFLINE=1          # weights were downloaded by setup_env.sh
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
 
-# Use the first codebook file found in data/codebook/
-CODEBOOK=$(find data/codebook -type f ! -name '.gitkeep' | head -n 1)
-STAMP=$(date +%Y%m%d_%H%M)
+CODEBOOK=${CODEBOOK:-data/codebook/Codes_-_Prompt.xlsm}
+# A fixed output name lets a resubmitted job reuse output/<RUN_NAME>.cache.jsonl and
+# continue where a stopped job left off. Set RUN_NAME to start a fresh run.
+RUN_NAME=${RUN_NAME:-model_card_coding_full}
 
 nvidia-smi
 python code_model_cards.py \
   --cards data/model_cards \
   --codebook "$CODEBOOK" \
-  --out "output/model_card_coding_${STAMP}.xlsx" \
+  --out "output/${RUN_NAME}.xlsx" \
   --backend vllm \
   --model Qwen/Qwen2.5-32B-Instruct \
   --tp 4 \
-  --dtype float16
+  --dtype float16 \
+  "$@"

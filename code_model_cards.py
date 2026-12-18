@@ -15,6 +15,9 @@ Coverage guarantee: every model card is split into its sections, and every
 section is sent to the model individually. The Section_Coverage sheet records
 each section so that nothing is skipped silently.
 
+Long or dense sections whose answer is cut off are halved and coded again, and every
+response is cached (output/<name>.cache.jsonl) so a stopped job resumes on resubmission.
+
 Usage:
   python code_model_cards.py --cards data/model_cards --codebook data/codebook/codebook.docx \
       --out output/model_card_coding.xlsx --backend vllm --model Qwen/Qwen2.5-32B-Instruct
@@ -24,6 +27,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import difflib
+import hashlib
 import json
 import re
 import sys
@@ -31,6 +35,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import pandas as pd
+from openpyxl.styles import Alignment
 
 TASK_INSTRUCTIONS = (
     "Read through each model card provided. Boilerplate and templates have been removed. "
@@ -144,15 +149,20 @@ class Section:
 
 
 HEADING_RE = re.compile(r"^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
+# Written by tools/split_combined_cards.py. When a card has these markers, they are the only
+# section breaks, so a "#" line quoted inside the card text stays part of the coded text.
+MARKER_RE = re.compile(r"^<<SECTION: (.*)>>\s*$")
 
 
 def split_sections(card_name: str, text: str, max_chars: int) -> list[Section]:
     text = text.replace("\r\n", "\n")
+    lines = text.split("\n")
+    heading_re = MARKER_RE if any(MARKER_RE.match(l) for l in lines) else HEADING_RE
     blocks: list[tuple[str, list[str]]] = [("(Preamble / untitled)", [])]
-    for line in text.split("\n"):
-        m = HEADING_RE.match(line)
+    for line in lines:
+        m = heading_re.match(line)
         if m:
-            blocks.append((m.group(2).strip() or "(untitled)", []))
+            blocks.append((m.group(m.lastindex).strip() or "(untitled)", []))
         else:
             blocks[-1][1].append(line)
 
@@ -236,7 +246,9 @@ Rules:
 2. A code may be applied multiple times in the section, once per distinct instance.
 3. The same supporting_text may receive several codes; output one entry per code.
 4. Use the code label exactly as written in the codebook.
-5. If no code applies anywhere in the section, return an empty list.
+5. When a code's description says "only tick if <other code> is ticked", tick it only for supporting_text that also receives that other code.
+6. Reference lists, tables and figure captions are part of the card: code them when a code applies.
+7. If no code applies anywhere in the section, return an empty list.
 
 SECTION TEXT
 <<<SECTION
@@ -248,19 +260,48 @@ Respond with JSON only, in this format:
 
 
 def parse_json(raw: str) -> list[dict] | None:
+    items, _ = parse_json_ex(raw)
+    return items
+
+
+def parse_json_ex(raw: str) -> tuple[list[dict] | None, bool]:
+    """Return (codings, truncated). codings is None when nothing usable was returned."""
     raw = raw.strip()
     raw = re.sub(r"^```(?:json)?|```$", "", raw, flags=re.M).strip()
     start, end = raw.find("{"), raw.rfind("}")
-    if start == -1 or end == -1:
-        return None
+    if start == -1:
+        return None, False
+    if end == -1:
+        end = len(raw) - 1
     try:
         obj = json.loads(raw[start : end + 1])
     except json.JSONDecodeError:
-        return None
+        obj = salvage_json(raw[start:])
+        if obj is None:
+            return None, True
     items = obj.get("codings") if isinstance(obj, dict) else None
     if not isinstance(items, list):
+        return None, False
+    return [i for i in items if isinstance(i, dict) and i.get("code")], bool(obj.get("_truncated"))
+
+
+def salvage_json(raw: str) -> dict | None:
+    """Recover the complete coding objects from output that was cut off mid-list
+    (for example when a dense section exhausts max_new_tokens). Returns None when the
+    output holds no complete coding, so the section is retried."""
+    m = re.search(r'"codings"\s*:\s*\[', raw)
+    if not m:
         return None
-    return [i for i in items if isinstance(i, dict) and i.get("code")]
+    dec, pos, items = json.JSONDecoder(), m.end(), []
+    while True:
+        while pos < len(raw) and raw[pos] in " \t\r\n,":
+            pos += 1
+        try:
+            obj, pos = dec.raw_decode(raw, pos)
+        except json.JSONDecodeError:
+            break
+        items.append(obj)
+    return {"codings": items, "_truncated": True} if items else None
 
 
 # --------------------------------------------------------------------------- #
@@ -272,7 +313,8 @@ class Backend:
 
 
 class VLLMBackend(Backend):
-    def __init__(self, model: str, max_new_tokens: int, max_model_len: int, tp: int, dtype: str):
+    def __init__(self, model: str, max_new_tokens: int, max_model_len: int, tp: int, dtype: str,
+                 prefix_caching: bool = True):
         from vllm import LLM, SamplingParams
 
         self.llm = LLM(
@@ -280,7 +322,7 @@ class VLLMBackend(Backend):
             tensor_parallel_size=tp,
             dtype=dtype,
             max_model_len=max_model_len,
-            enable_prefix_caching=True,  # the codebook prefix is shared by every prompt
+            enable_prefix_caching=prefix_caching,  # the codebook prefix is shared by every prompt
             gpu_memory_utilization=0.90,
         )
         self.params = SamplingParams(temperature=0.0, max_tokens=max_new_tokens)
@@ -349,6 +391,90 @@ def resolve_code(code: str, cb: Codebook) -> tuple[str, bool]:
     return code.strip(), False
 
 
+def make_backend(args) -> Backend:
+    if args.backend == "vllm":
+        return VLLMBackend(args.model, args.max_new_tokens, args.max_model_len, args.tp, args.dtype,
+                           prefix_caching=not args.no_prefix_caching)
+    return HFBackend(args.model, args.max_new_tokens, args.dtype)
+
+
+class ResponseCache:
+    """Stores every model response in a JSONL file, keyed by model and prompt, so that a
+    job that stops (time limit, preemption) resumes where it left off when resubmitted."""
+
+    def __init__(self, path: Path, model: str):
+        self.path, self.model, self.store = Path(path), model, {}
+        if self.path.exists():
+            for line in self.path.read_text(encoding="utf-8").splitlines():
+                try:
+                    rec = json.loads(line)
+                    self.store[rec["key"]] = rec["raw"]
+                except (json.JSONDecodeError, KeyError):
+                    continue  # a partly written last line from an interrupted job
+
+    def __len__(self):
+        return len(self.store)
+
+    def key(self, prompt: str) -> str:
+        return hashlib.sha256(f"{self.model}\n{SYSTEM_PROMPT}\n{prompt}".encode()).hexdigest()
+
+    def generate(self, backend: Backend, prompts: list[str], batch_size: int) -> list[str]:
+        keys = [self.key(p) for p in prompts]
+        todo = list(dict.fromkeys(k for k in keys if k not in self.store))
+        by_key = {k: p for k, p in zip(keys, prompts)}
+        if todo:
+            print(f"Generating {len(todo)} responses ({len(prompts) - len(todo)} from cache)", flush=True)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        for b in range(0, len(todo), batch_size):
+            batch = todo[b : b + batch_size]
+            outs = backend.generate([by_key[k] for k in batch])
+            with self.path.open("a", encoding="utf-8") as fh:
+                for k, raw in zip(batch, outs):
+                    self.store[k] = raw
+                    fh.write(json.dumps({"key": k, "raw": raw}) + "\n")
+            print(f"  {min(b + batch_size, len(todo))}/{len(todo)} done", flush=True)
+        return [self.store[k] for k in keys]
+
+
+PREREQ_RE = re.compile(r"only tick if (?:if )?(?:code )?([A-Z]{1,2}-[A-Z]-[\d.]+) is ticked", re.I)
+
+
+def apply_prerequisite_rules(rows: list[dict], cb: Codebook) -> None:
+    """Enforce codebook rules of the form "only tick if <code> is ticked" (for example
+    PL-B-4.2 requires PL-B-4.1). A dependent code passes when its prerequisite was ticked
+    for the same supporting text in the same section; otherwise the row is flagged."""
+    rules = {}
+    for c in cb.codes:
+        m = PREREQ_RE.search(c["definition"])
+        if m:
+            rules[c["code"]] = resolve_code(m.group(1), cb)[0]
+    ticked = {(r["model_card"], r["section_heading"], norm(r["supporting_text"]), r["code"]) for r in rows}
+    for r in rows:
+        need = rules.get(r["code"])
+        if not need:
+            continue
+        if (r["model_card"], r["section_heading"], norm(r["supporting_text"]), need) in ticked:
+            r["rule_check"] = f"ok ({need} also ticked)"
+        else:
+            r["rule_check"] = f"VIOLATION: {need} not ticked for this text"
+            r["needs_review"] = True
+
+
+def instance_ticks(codings: pd.DataFrame, code_order: list[str]) -> pd.DataFrame:
+    """One row per supporting-text instance, with a 1 under every code ticked for it."""
+    if codings.empty:
+        return pd.DataFrame(columns=["model_card", "section_heading", "supporting_text", "n_codes"] + code_order)
+    df = codings.assign(_q=codings["supporting_text"].map(norm), tick=1)
+    keys = ["model_card", "section_no", "section_heading", "_q"]
+    grid = df.pivot_table(index=keys, columns="code", values="tick", aggfunc="max", fill_value=0)
+    grid = grid.reindex(columns=code_order, fill_value=0)
+    first_text = df.groupby(keys)["supporting_text"].first()
+    out = grid.reset_index()
+    out.insert(3, "supporting_text", first_text.reindex(grid.index).values)
+    out.insert(4, "n_codes", grid.sum(axis=1).values)
+    return out.drop(columns="_q").sort_values(["model_card", "section_no"]).reset_index(drop=True)
+
+
 # --------------------------------------------------------------------------- #
 # Main
 # --------------------------------------------------------------------------- #
@@ -362,16 +488,23 @@ def main(argv=None):
     ap.add_argument("--tp", type=int, default=1, help="Tensor parallel size (number of GPUs) for vLLM")
     ap.add_argument("--dtype", default="float16", help="float16 for V100 GPUs, bfloat16 for A100/H100")
     ap.add_argument("--max-section-chars", type=int, default=6000)
-    ap.add_argument("--max-new-tokens", type=int, default=2048)
+    ap.add_argument("--max-new-tokens", type=int, default=4096)
     ap.add_argument("--max-model-len", type=int, default=16384)
     ap.add_argument("--retries", type=int, default=2, help="Re-ask sections whose output was not valid JSON")
     ap.add_argument("--limit", type=int, default=0, help="Only process the first N cards (for testing)")
+    ap.add_argument("--cards-only", nargs="*", default=[], help="Only process cards whose file name contains one of these strings")
+    ap.add_argument("--no-prefix-caching", action="store_true", help="Turn off vLLM prefix caching if the GPU or vLLM version rejects it")
+    ap.add_argument("--max-splits", type=int, default=2, help="How many times a truncated section may be halved and re-coded")
+    ap.add_argument("--batch-size", type=int, default=64, help="Prompts per generation batch (responses are saved after each)")
+    ap.add_argument("--cache", type=Path, default=None, help="Response cache file (default: <out>.cache.jsonl)")
     args = ap.parse_args(argv)
 
     cb = load_codebook(args.codebook)
     print(f"Codebook loaded: {len(cb.text):,} chars; {len(cb.codes)} codes parsed from tables", flush=True)
 
     card_files = sorted(p for p in args.cards.rglob("*") if p.suffix.lower() in CARD_EXTS and p.is_file())
+    if args.cards_only:
+        card_files = [p for p in card_files if any(s.lower() in p.name.lower() for s in args.cards_only)]
     if args.limit:
         card_files = card_files[: args.limit]
     if not card_files:
@@ -382,28 +515,55 @@ def main(argv=None):
         sections.extend(split_sections(f.stem, read_text(f), args.max_section_chars))
     print(f"{len(card_files)} model cards -> {len(sections)} sections", flush=True)
 
-    if args.backend == "vllm":
-        backend = VLLMBackend(args.model, args.max_new_tokens, args.max_model_len, args.tp, args.dtype)
-    else:
-        backend = HFBackend(args.model, args.max_new_tokens, args.dtype)
+    backend = make_backend(args)
+    cache = ResponseCache(args.cache or args.out.with_suffix(".cache.jsonl"), args.model)
+    print(f"Response cache: {cache.path} ({len(cache)} responses already stored)", flush=True)
 
-    prompts = [build_prompt(cb, s) for s in sections]
-    raws = backend.generate(prompts)
-    results: list[list[dict] | None] = [parse_json(r) for r in raws]
+    def run(units: list[Section]) -> list[tuple[list[dict] | None, bool, str]]:
+        prompts = [build_prompt(cb, u) for u in units]
+        raws = cache.generate(backend, prompts, args.batch_size)
+        parsed = [parse_json_ex(r) for r in raws]
+        for attempt in range(args.retries):
+            bad = [i for i, (items, _) in enumerate(parsed) if items is None]
+            if not bad:
+                break
+            print(f"Retry {attempt + 1}: {len(bad)} sections returned unparseable output", flush=True)
+            redo = cache.generate(backend, [prompts[i] + f"\n\nReturn ONLY valid JSON. (attempt {attempt + 2})"
+                                            for i in bad], args.batch_size)
+            for i, r in zip(bad, redo):
+                raws[i] = r
+                parsed[i] = parse_json_ex(r)
+        return [(items, trunc, raw) for (items, trunc), raw in zip(parsed, raws)]
 
-    for attempt in range(args.retries):
-        bad = [i for i, r in enumerate(results) if r is None]
-        if not bad:
+    # Code every section. A section whose answer was cut off (too many codings for
+    # max_new_tokens) or never parsed is split in half and coded again, so that dense
+    # passages are coded in full rather than skipped.
+    pending: list[Section] = list(sections)
+    done: list[tuple[Section, list[dict] | None, str, str]] = []
+    for depth in range(args.max_splits + 1):
+        if not pending:
             break
-        print(f"Retry {attempt + 1}: {len(bad)} sections returned unparseable output", flush=True)
-        redo = backend.generate([prompts[i] + "\n\nReturn ONLY valid JSON." for i in bad])
-        for i, r in zip(bad, redo):
-            raws[i] = r
-            results[i] = parse_json(r)
+        resplit: list[Section] = []
+        for unit, (items, trunc, raw) in zip(pending, run(pending)):
+            if (items is None or trunc) and depth < args.max_splits and len(unit.text) > 800:
+                halves = chunk_text(unit.text, len(unit.text) // 2 + 200)
+                if len(halves) < 2:  # one unbroken paragraph: cut at a sentence end
+                    cut = unit.text.rfind(". ", 0, len(unit.text) // 2 + 1) + 1 or len(unit.text) // 2
+                    halves = [unit.text[:cut].strip(), unit.text[cut:].strip()]
+                for k, h in enumerate(halves):
+                    resplit.append(Section(unit.card, unit.index, f"{unit.heading} [split {k + 1}/{len(halves)}]", h))
+            else:
+                status = ("FAILED - check raw output" if items is None
+                          else "coded (output truncated; some codings may be missing)" if trunc
+                          else "coded" if items else "no codes applied")
+                done.append((unit, items, raw, status))
+        if resplit:
+            print(f"Splitting {len(resplit)} sub-sections from truncated or failed sections", flush=True)
+        pending = resplit
+    done.sort(key=lambda d: (d[0].card, d[0].index, d[0].heading))
 
     coding_rows, coverage_rows = [], []
-    for sec, res, raw in zip(sections, results, raws):
-        status = "coded" if res else ("no codes applied" if res == [] else "FAILED - check raw output")
+    for sec, res, raw, status in done:
         coverage_rows.append(
             {
                 "model_card": sec.card,
@@ -412,8 +572,8 @@ def main(argv=None):
                 "section_chars": len(sec.text),
                 "n_codes_applied": len(res or []),
                 "status": status,
-                "section_text": sec.text,
-                "raw_model_output": raw if res is None else "",
+                "section_text": sec.text[:32000],
+                "raw_model_output": raw[:32000] if res is None else "",
             }
         )
         for item in res or []:
@@ -431,14 +591,16 @@ def main(argv=None):
                     "code_in_codebook": in_cb,
                     "quote_check": match,
                     "quote_similarity": score,
+                    "rule_check": "",
                     "needs_review": (match == "not_found") or (not in_cb),
                 }
             )
+    apply_prerequisite_rules(coding_rows, cb)
 
     codings = pd.DataFrame(
         coding_rows,
         columns=["model_card", "section_no", "section_heading", "code", "supporting_text", "rationale",
-                 "code_in_codebook", "quote_check", "quote_similarity", "needs_review"],
+                 "code_in_codebook", "quote_check", "quote_similarity", "rule_check", "needs_review"],
     )
     coverage = pd.DataFrame(coverage_rows)
 
@@ -455,11 +617,14 @@ def main(argv=None):
     run_info = pd.DataFrame(
         {
             "item": ["run_timestamp", "model", "backend", "dtype", "n_model_cards", "n_sections",
-                     "n_codings", "n_sections_failed", "n_codings_needing_review", "codebook_file", "task_instructions"],
+                     "n_coded_units_after_splits", "n_codings", "n_sections_failed", "n_sections_truncated",
+                     "n_codings_needing_review", "n_prerequisite_rule_violations", "codebook_file", "task_instructions"],
             "value": [dt.datetime.now().isoformat(timespec="seconds"), args.model, args.backend, args.dtype,
-                      len(card_files), len(sections), len(codings),
+                      len(card_files), len(sections), len(coverage), len(codings),
                       int((coverage["status"].str.startswith("FAILED")).sum()),
+                      int(coverage["status"].str.contains("truncated").sum()),
                       int(codings["needs_review"].sum()) if not codings.empty else 0,
+                      int(codings["rule_check"].str.startswith("VIOLATION").sum()) if not codings.empty else 0,
                       str(args.codebook), TASK_INSTRUCTIONS],
         }
     )
@@ -467,6 +632,7 @@ def main(argv=None):
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(args.out, engine="openpyxl") as xw:
         codings.to_excel(xw, sheet_name="Codings", index=False)
+        instance_ticks(codings, all_codes).to_excel(xw, sheet_name="Instance_Ticks", index=False)
         freq.to_excel(xw, sheet_name="Code_Frequency")
         presence.to_excel(xw, sheet_name="Code_Presence_0_1")
         coverage.to_excel(xw, sheet_name="Section_Coverage", index=False)
@@ -478,6 +644,9 @@ def main(argv=None):
             for col in ws.columns:
                 width = max(len(str(c.value or "")) for c in col[:200])
                 ws.column_dimensions[col[0].column_letter].width = min(max(10, width + 2), 70)
+                if col[0].value in {"supporting_text", "rationale", "section_text", "raw_model_output", "definition"}:
+                    for c in col[1:]:
+                        c.alignment = Alignment(wrap_text=True, vertical="top")
     print(f"Wrote {args.out}  ({len(codings)} codings across {len(sections)} sections)", flush=True)
 
 

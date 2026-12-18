@@ -1,2 +1,3 @@
 __pycache__/
 output/slurm-*.out
+output/*.cache.jsonl
