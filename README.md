@@ -55,21 +55,11 @@ If vLLM reports that prefix caching is not supported on the GPU, add `--no-prefi
 |---|---|
 | Codings | One row per code application: card, section, code, verbatim supporting text, rationale, review flags |
 | Instance_Ticks | One row per supporting-text instance, with a 1 under every code ticked for it |
-| Removed_Level_Ticks | Extra level ticks removed so each passage has one level per level group (see below) |
-| Level_Groups | The level groups read from the codebook |
 | Code_Frequency | Card × code counts of how many times each code was ticked |
 | Code_Presence_0_1 | Card × code, 1 if the code appears at least once |
 | Section_Coverage | Every section of every card, number of codes applied, status |
 | Codebook | The codebook as parsed |
 | Run_Info | Model, date, counts, and the task instructions |
-
-**Level codes are ticked once per passage.** Codes that are numbered levels of one disclosure feature form a group:
-Warning Specificity (PL-A-2.1/2.2/2.3), Warning Audience (PL-A-3.1/3.2/3.3), Tool or Agent Framing (PL-C-5.1/5.2),
-Independent or Dependent System (PL-C-6.1/6.2), Impact Categorization (R-A-19.1/19.2) and Assessor Independence
-(R-B-23.1/23.2/23.3). The model is told to tick only the best-fitting level for each supporting text. If it still
-ticks two levels of a group for the same text, the first one it gave is kept, the kept row is flagged for review, and
-the removed tick goes to `Removed_Level_Ticks`. R-A-19.3 is an add-on to R-A-19.2 (its "only tick if" rule), so it
-may appear alongside R-A-19.2.
 
 `rule_check` applies the codebook's "only tick if" rules (PL-B-4.2 needs PL-B-4.1, R-A-19.3 needs R-A-19.2,
 R-B-22.2 needs R-B-22.1) to the same supporting text and flags violations.

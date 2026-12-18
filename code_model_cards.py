@@ -94,21 +94,6 @@ class Codebook:
     def code_names(self) -> list[str]:
         return [c["code"] for c in self.codes]
 
-    @property
-    def level_groups(self) -> dict[str, list[str]]:
-        """Codes that are numbered levels of one disclosure feature (for example "Warning
-        Specificity 1/2/3"). Only one level may be ticked per supporting text. A level whose
-        description says "only tick if <code> is ticked" (R-A-19.3) is an add-on to that code,
-        not an alternative to it, so it is left out of the group."""
-        groups: dict[str, list[str]] = {}
-        for c in self.codes:
-            if PREREQ_RE.search(c["definition"]):
-                continue
-            m = re.search(r"Disclosure Feature\s*:\s*([^;]+?)\s+(\d+)\s*;", c["definition"])
-            if m:
-                groups.setdefault(m.group(1).strip(), []).append(c["code"])
-        return {k: v for k, v in groups.items() if len(v) > 1}
-
 
 def load_codebook(path: Path) -> Codebook:
     ext = path.suffix.lower()
@@ -238,15 +223,6 @@ SYSTEM_PROMPT = (
 
 
 def build_prompt(cb: Codebook, sec: Section) -> str:
-    levels = cb.level_groups
-    level_rule = ""
-    if levels:
-        level_rule = (
-            "\n8. Level codes: each group below lists the levels of one feature. For any one supporting_text, "
-            "tick only ONE level from a group, the level that fits best. Never tick two levels of the same group "
-            "for the same supporting_text.\n"
-            + "\n".join(f"   - {name}: {', '.join(codes)}" for name, codes in levels.items())
-        )
     code_list = ""
     if cb.codes:
         code_list = (
@@ -272,7 +248,7 @@ Rules:
 4. Use the code label exactly as written in the codebook.
 5. When a code's description says "only tick if <other code> is ticked", tick it only for supporting_text that also receives that other code.
 6. Reference lists, tables and figure captions are part of the card: code them when a code applies.
-7. If no code applies anywhere in the section, return an empty list.{level_rule}
+7. If no code applies anywhere in the section, return an empty list.
 
 SECTION TEXT
 <<<SECTION
@@ -484,34 +460,6 @@ def apply_prerequisite_rules(rows: list[dict], cb: Codebook) -> None:
             r["needs_review"] = True
 
 
-def enforce_single_level(rows: list[dict], cb: Codebook) -> list[dict]:
-    """Keep one level per level group for each supporting text (the level the model gave
-    first) and return the removed rows, so the choice can be audited."""
-    group_of = {code: name for name, codes in cb.level_groups.items() for code in codes}
-    kept_by_key: dict[tuple, dict] = {}
-    removed = []
-    for r in rows:
-        g = group_of.get(r["code"])
-        if g is None:
-            continue
-        key = (r["model_card"], r["section_heading"], norm(r["supporting_text"]), g)
-        if key in kept_by_key:
-            first = kept_by_key[key]
-            if r["code"] != first["code"]:
-                note = f"level conflict: model also ticked {r['code']} (removed; kept {first['code']})"
-                first["rule_check"] = "; ".join(x for x in [first["rule_check"], note] if x)
-                first["needs_review"] = True
-            r["_drop"] = True
-            removed.append({**r, "removed_because": f"second level of '{g}' for the same text; kept {first['code']}"
-                            if r["code"] != first["code"] else "duplicate of the same code for the same text"})
-        else:
-            kept_by_key[key] = r
-    rows[:] = [r for r in rows if not r.pop("_drop", False)]
-    for r in removed:
-        r.pop("_drop", None)
-    return removed
-
-
 def instance_ticks(codings: pd.DataFrame, code_order: list[str]) -> pd.DataFrame:
     """One row per supporting-text instance, with a 1 under every code ticked for it."""
     if codings.empty:
@@ -647,7 +595,6 @@ def main(argv=None):
                     "needs_review": (match == "not_found") or (not in_cb),
                 }
             )
-    removed_levels = enforce_single_level(coding_rows, cb)
     apply_prerequisite_rules(coding_rows, cb)
 
     codings = pd.DataFrame(
@@ -671,14 +618,13 @@ def main(argv=None):
         {
             "item": ["run_timestamp", "model", "backend", "dtype", "n_model_cards", "n_sections",
                      "n_coded_units_after_splits", "n_codings", "n_sections_failed", "n_sections_truncated",
-                     "n_codings_needing_review", "n_prerequisite_rule_violations", "n_extra_level_ticks_removed", "codebook_file", "task_instructions"],
+                     "n_codings_needing_review", "n_prerequisite_rule_violations", "codebook_file", "task_instructions"],
             "value": [dt.datetime.now().isoformat(timespec="seconds"), args.model, args.backend, args.dtype,
                       len(card_files), len(sections), len(coverage), len(codings),
                       int((coverage["status"].str.startswith("FAILED")).sum()),
                       int(coverage["status"].str.contains("truncated").sum()),
                       int(codings["needs_review"].sum()) if not codings.empty else 0,
                       int(codings["rule_check"].str.startswith("VIOLATION").sum()) if not codings.empty else 0,
-                      len(removed_levels),
                       str(args.codebook), TASK_INSTRUCTIONS],
         }
     )
@@ -687,10 +633,6 @@ def main(argv=None):
     with pd.ExcelWriter(args.out, engine="openpyxl") as xw:
         codings.to_excel(xw, sheet_name="Codings", index=False)
         instance_ticks(codings, all_codes).to_excel(xw, sheet_name="Instance_Ticks", index=False)
-        pd.DataFrame(removed_levels, columns=list(codings.columns) + ["removed_because"]).to_excel(
-            xw, sheet_name="Removed_Level_Ticks", index=False)
-        pd.DataFrame([{"level_group": k, "codes": ", ".join(v)} for k, v in cb.level_groups.items()]).to_excel(
-            xw, sheet_name="Level_Groups", index=False)
         freq.to_excel(xw, sheet_name="Code_Frequency")
         presence.to_excel(xw, sheet_name="Code_Presence_0_1")
         coverage.to_excel(xw, sheet_name="Section_Coverage", index=False)
