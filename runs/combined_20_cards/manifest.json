@@ -1,0 +1,488 @@
+[
+ {
+  "doc": 1,
+  "card": "Claude_Fable_5_&_Mythos_5_System_Card",
+  "part": 1,
+  "pages": "pp. 1-32",
+  "chars": 66854,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/01_Claude_Fable_5_&_Mythos_5_System_Card__part01.txt",
+  "stem": "01_Claude_Fable_5_&_Mythos_5_System_Card__part01"
+ },
+ {
+  "doc": 1,
+  "card": "Claude_Fable_5_&_Mythos_5_System_Card",
+  "part": 2,
+  "pages": "pp. 33-64",
+  "chars": 67451,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/01_Claude_Fable_5_&_Mythos_5_System_Card__part02.txt",
+  "stem": "01_Claude_Fable_5_&_Mythos_5_System_Card__part02"
+ },
+ {
+  "doc": 1,
+  "card": "Claude_Fable_5_&_Mythos_5_System_Card",
+  "part": 3,
+  "pages": "pp. 65-95",
+  "chars": 69064,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/01_Claude_Fable_5_&_Mythos_5_System_Card__part03.txt",
+  "stem": "01_Claude_Fable_5_&_Mythos_5_System_Card__part03"
+ },
+ {
+  "doc": 1,
+  "card": "Claude_Fable_5_&_Mythos_5_System_Card",
+  "part": 4,
+  "pages": "pp. 96-132",
+  "chars": 67374,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/01_Claude_Fable_5_&_Mythos_5_System_Card__part04.txt",
+  "stem": "01_Claude_Fable_5_&_Mythos_5_System_Card__part04"
+ },
+ {
+  "doc": 1,
+  "card": "Claude_Fable_5_&_Mythos_5_System_Card",
+  "part": 5,
+  "pages": "pp. 133-177",
+  "chars": 67951,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/01_Claude_Fable_5_&_Mythos_5_System_Card__part05.txt",
+  "stem": "01_Claude_Fable_5_&_Mythos_5_System_Card__part05"
+ },
+ {
+  "doc": 1,
+  "card": "Claude_Fable_5_&_Mythos_5_System_Card",
+  "part": 6,
+  "pages": "pp. 178-219",
+  "chars": 67817,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/01_Claude_Fable_5_&_Mythos_5_System_Card__part06.txt",
+  "stem": "01_Claude_Fable_5_&_Mythos_5_System_Card__part06"
+ },
+ {
+  "doc": 1,
+  "card": "Claude_Fable_5_&_Mythos_5_System_Card",
+  "part": 7,
+  "pages": "pp. 220-252",
+  "chars": 67797,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/01_Claude_Fable_5_&_Mythos_5_System_Card__part07.txt",
+  "stem": "01_Claude_Fable_5_&_Mythos_5_System_Card__part07"
+ },
+ {
+  "doc": 1,
+  "card": "Claude_Fable_5_&_Mythos_5_System_Card",
+  "part": 8,
+  "pages": "pp. 253-298",
+  "chars": 67883,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/01_Claude_Fable_5_&_Mythos_5_System_Card__part08.txt",
+  "stem": "01_Claude_Fable_5_&_Mythos_5_System_Card__part08"
+ },
+ {
+  "doc": 1,
+  "card": "Claude_Fable_5_&_Mythos_5_System_Card",
+  "part": 9,
+  "pages": "pp. 299-317",
+  "chars": 51311,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/01_Claude_Fable_5_&_Mythos_5_System_Card__part09.txt",
+  "stem": "01_Claude_Fable_5_&_Mythos_5_System_Card__part09"
+ },
+ {
+  "doc": 2,
+  "card": "Claude_Fable_5.1_&_Mythos_5.1_System_Card",
+  "part": 1,
+  "pages": "pp. 1-34",
+  "chars": 68308,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part01.txt",
+  "stem": "02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part01"
+ },
+ {
+  "doc": 2,
+  "card": "Claude_Fable_5.1_&_Mythos_5.1_System_Card",
+  "part": 2,
+  "pages": "pp. 35-68",
+  "chars": 67335,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part02.txt",
+  "stem": "02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part02"
+ },
+ {
+  "doc": 2,
+  "card": "Claude_Fable_5.1_&_Mythos_5.1_System_Card",
+  "part": 3,
+  "pages": "pp. 69-96",
+  "chars": 67123,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part03.txt",
+  "stem": "02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part03"
+ },
+ {
+  "doc": 2,
+  "card": "Claude_Fable_5.1_&_Mythos_5.1_System_Card",
+  "part": 4,
+  "pages": "pp. 97-139",
+  "chars": 65857,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part04.txt",
+  "stem": "02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part04"
+ },
+ {
+  "doc": 2,
+  "card": "Claude_Fable_5.1_&_Mythos_5.1_System_Card",
+  "part": 5,
+  "pages": "pp. 140-178",
+  "chars": 67475,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part05.txt",
+  "stem": "02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part05"
+ },
+ {
+  "doc": 2,
+  "card": "Claude_Fable_5.1_&_Mythos_5.1_System_Card",
+  "part": 6,
+  "pages": "pp. 179-212",
+  "chars": 54541,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part06.txt",
+  "stem": "02_Claude_Fable_5.1_&_Mythos_5.1_System_Card__part06"
+ },
+ {
+  "doc": 3,
+  "card": "Claude_Mythos_Preview_System_Card",
+  "part": 1,
+  "pages": "pp. 1-34",
+  "chars": 71317,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/03_Claude_Mythos_Preview_System_Card__part01.txt",
+  "stem": "03_Claude_Mythos_Preview_System_Card__part01"
+ },
+ {
+  "doc": 3,
+  "card": "Claude_Mythos_Preview_System_Card",
+  "part": 2,
+  "pages": "pp. 35-65",
+  "chars": 72242,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/03_Claude_Mythos_Preview_System_Card__part02.txt",
+  "stem": "03_Claude_Mythos_Preview_System_Card__part02"
+ },
+ {
+  "doc": 3,
+  "card": "Claude_Mythos_Preview_System_Card",
+  "part": 3,
+  "pages": "pp. 66-106",
+  "chars": 71938,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/03_Claude_Mythos_Preview_System_Card__part03.txt",
+  "stem": "03_Claude_Mythos_Preview_System_Card__part03"
+ },
+ {
+  "doc": 3,
+  "card": "Claude_Mythos_Preview_System_Card",
+  "part": 4,
+  "pages": "pp. 107-146",
+  "chars": 71068,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/03_Claude_Mythos_Preview_System_Card__part04.txt",
+  "stem": "03_Claude_Mythos_Preview_System_Card__part04"
+ },
+ {
+  "doc": 3,
+  "card": "Claude_Mythos_Preview_System_Card",
+  "part": 5,
+  "pages": "pp. 147-181",
+  "chars": 70097,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/03_Claude_Mythos_Preview_System_Card__part05.txt",
+  "stem": "03_Claude_Mythos_Preview_System_Card__part05"
+ },
+ {
+  "doc": 3,
+  "card": "Claude_Mythos_Preview_System_Card",
+  "part": 6,
+  "pages": "pp. 182-218",
+  "chars": 72593,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/03_Claude_Mythos_Preview_System_Card__part06.txt",
+  "stem": "03_Claude_Mythos_Preview_System_Card__part06"
+ },
+ {
+  "doc": 3,
+  "card": "Claude_Mythos_Preview_System_Card",
+  "part": 7,
+  "pages": "pp. 219-245",
+  "chars": 57415,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/03_Claude_Mythos_Preview_System_Card__part07.txt",
+  "stem": "03_Claude_Mythos_Preview_System_Card__part07"
+ },
+ {
+  "doc": 4,
+  "card": "Claude_Opus_5.5_System_Card",
+  "part": 1,
+  "pages": "pp. 1-37",
+  "chars": 74262,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/04_Claude_Opus_5.5_System_Card__part01.txt",
+  "stem": "04_Claude_Opus_5.5_System_Card__part01"
+ },
+ {
+  "doc": 4,
+  "card": "Claude_Opus_5.5_System_Card",
+  "part": 2,
+  "pages": "pp. 38-71",
+  "chars": 72337,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/04_Claude_Opus_5.5_System_Card__part02.txt",
+  "stem": "04_Claude_Opus_5.5_System_Card__part02"
+ },
+ {
+  "doc": 4,
+  "card": "Claude_Opus_5.5_System_Card",
+  "part": 3,
+  "pages": "pp. 72-103",
+  "chars": 73125,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/04_Claude_Opus_5.5_System_Card__part03.txt",
+  "stem": "04_Claude_Opus_5.5_System_Card__part03"
+ },
+ {
+  "doc": 4,
+  "card": "Claude_Opus_5.5_System_Card",
+  "part": 4,
+  "pages": "pp. 104-150",
+  "chars": 73063,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/04_Claude_Opus_5.5_System_Card__part04.txt",
+  "stem": "04_Claude_Opus_5.5_System_Card__part04"
+ },
+ {
+  "doc": 4,
+  "card": "Claude_Opus_5.5_System_Card",
+  "part": 5,
+  "pages": "pp. 151-191",
+  "chars": 73114,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/04_Claude_Opus_5.5_System_Card__part05.txt",
+  "stem": "04_Claude_Opus_5.5_System_Card__part05"
+ },
+ {
+  "doc": 4,
+  "card": "Claude_Opus_5.5_System_Card",
+  "part": 6,
+  "pages": "pp. 192-230",
+  "chars": 60234,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/04_Claude_Opus_5.5_System_Card__part06.txt",
+  "stem": "04_Claude_Opus_5.5_System_Card__part06"
+ },
+ {
+  "doc": 5,
+  "card": "Claude_Opus_5_System_Card",
+  "part": 1,
+  "pages": "pp. 1-38",
+  "chars": 71642,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/05_Claude_Opus_5_System_Card__part01.txt",
+  "stem": "05_Claude_Opus_5_System_Card__part01"
+ },
+ {
+  "doc": 5,
+  "card": "Claude_Opus_5_System_Card",
+  "part": 2,
+  "pages": "pp. 39-74",
+  "chars": 72295,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/05_Claude_Opus_5_System_Card__part02.txt",
+  "stem": "05_Claude_Opus_5_System_Card__part02"
+ },
+ {
+  "doc": 5,
+  "card": "Claude_Opus_5_System_Card",
+  "part": 3,
+  "pages": "pp. 75-117",
+  "chars": 71668,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/05_Claude_Opus_5_System_Card__part03.txt",
+  "stem": "05_Claude_Opus_5_System_Card__part03"
+ },
+ {
+  "doc": 5,
+  "card": "Claude_Opus_5_System_Card",
+  "part": 4,
+  "pages": "pp. 118-158",
+  "chars": 72265,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/05_Claude_Opus_5_System_Card__part04.txt",
+  "stem": "05_Claude_Opus_5_System_Card__part04"
+ },
+ {
+  "doc": 5,
+  "card": "Claude_Opus_5_System_Card",
+  "part": 5,
+  "pages": "pp. 159-198",
+  "chars": 56538,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/05_Claude_Opus_5_System_Card__part05.txt",
+  "stem": "05_Claude_Opus_5_System_Card__part05"
+ },
+ {
+  "doc": 6,
+  "card": "Claude_Sonnet_5_System_Card",
+  "part": 1,
+  "pages": "pp. 1-35",
+  "chars": 63392,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/06_Claude_Sonnet_5_System_Card__part01.txt",
+  "stem": "06_Claude_Sonnet_5_System_Card__part01"
+ },
+ {
+  "doc": 6,
+  "card": "Claude_Sonnet_5_System_Card",
+  "part": 2,
+  "pages": "pp. 36-66",
+  "chars": 63606,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/06_Claude_Sonnet_5_System_Card__part02.txt",
+  "stem": "06_Claude_Sonnet_5_System_Card__part02"
+ },
+ {
+  "doc": 6,
+  "card": "Claude_Sonnet_5_System_Card",
+  "part": 3,
+  "pages": "pp. 67-104",
+  "chars": 64517,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/06_Claude_Sonnet_5_System_Card__part03.txt",
+  "stem": "06_Claude_Sonnet_5_System_Card__part03"
+ },
+ {
+  "doc": 6,
+  "card": "Claude_Sonnet_5_System_Card",
+  "part": 4,
+  "pages": "pp. 105-146",
+  "chars": 54744,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/06_Claude_Sonnet_5_System_Card__part04.txt",
+  "stem": "06_Claude_Sonnet_5_System_Card__part04"
+ },
+ {
+  "doc": 7,
+  "card": "Gemini_2.0_Flash_Model_Card",
+  "part": 1,
+  "pages": "pp. 1-7",
+  "chars": 15192,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/07_Gemini_2.0_Flash_Model_Card__part01.txt",
+  "stem": "07_Gemini_2.0_Flash_Model_Card__part01"
+ },
+ {
+  "doc": 8,
+  "card": "Gemini_2.5_Deep_Think_Model_Card",
+  "part": 1,
+  "pages": "pp. 1-20",
+  "chars": 48809,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/08_Gemini_2.5_Deep_Think_Model_Card__part01.txt",
+  "stem": "08_Gemini_2.5_Deep_Think_Model_Card__part01"
+ },
+ {
+  "doc": 9,
+  "card": "Gemini_2.5_Pro_Model_Card",
+  "part": 1,
+  "pages": "pp. 1-21",
+  "chars": 56376,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/09_Gemini_2.5_Pro_Model_Card__part01.txt",
+  "stem": "09_Gemini_2.5_Pro_Model_Card__part01"
+ },
+ {
+  "doc": 10,
+  "card": "Gemini_3.5_Flash_Lite_Model_Card",
+  "part": 1,
+  "pages": "pp. 1-7",
+  "chars": 11561,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/10_Gemini_3.5_Flash_Lite_Model_Card__part01.txt",
+  "stem": "10_Gemini_3.5_Flash_Lite_Model_Card__part01"
+ },
+ {
+  "doc": 11,
+  "card": "Gemini_3.5_Flash_Model_Card",
+  "part": 1,
+  "pages": "pp. 1-7",
+  "chars": 11783,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/11_Gemini_3.5_Flash_Model_Card__part01.txt",
+  "stem": "11_Gemini_3.5_Flash_Model_Card__part01"
+ },
+ {
+  "doc": 12,
+  "card": "Gemini_3.6_Flash_Model_Card",
+  "part": 1,
+  "pages": "pp. 1-7",
+  "chars": 12411,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/12_Gemini_3.6_Flash_Model_Card__part01.txt",
+  "stem": "12_Gemini_3.6_Flash_Model_Card__part01"
+ },
+ {
+  "doc": 13,
+  "card": "Gemini_3.7_Flash_Model_Card",
+  "part": 1,
+  "pages": "pp. 1-9",
+  "chars": 16453,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/13_Gemini_3.7_Flash_Model_Card__part01.txt",
+  "stem": "13_Gemini_3.7_Flash_Model_Card__part01"
+ },
+ {
+  "doc": 14,
+  "card": "Gemini_3.8_Flash_Model_Card",
+  "part": 1,
+  "pages": "pp. 1-8",
+  "chars": 12354,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/14_Gemini_3.8_Flash_Model_Card__part01.txt",
+  "stem": "14_Gemini_3.8_Flash_Model_Card__part01"
+ },
+ {
+  "doc": 15,
+  "card": "Gemini_3_Flash_Model_Card",
+  "part": 1,
+  "pages": "pp. 1-6",
+  "chars": 12020,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/15_Gemini_3_Flash_Model_Card__part01.txt",
+  "stem": "15_Gemini_3_Flash_Model_Card__part01"
+ },
+ {
+  "doc": 16,
+  "card": "Gemini_3_Pro_Model_Card",
+  "part": 1,
+  "pages": "pp. 1-10",
+  "chars": 21342,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/16_Gemini_3_Pro_Model_Card__part01.txt",
+  "stem": "16_Gemini_3_Pro_Model_Card__part01"
+ },
+ {
+  "doc": 17,
+  "card": "GPT-4.5_System_Card",
+  "part": 1,
+  "pages": "part 1 of 1",
+  "chars": 66900,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/17_GPT-4.5_System_Card__part01.txt",
+  "stem": "17_GPT-4.5_System_Card__part01"
+ },
+ {
+  "doc": 18,
+  "card": "GPT-4o_System_Card",
+  "part": 1,
+  "pages": "part 1 of 2",
+  "chars": 41346,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/18_GPT-4o_System_Card__part01.txt",
+  "stem": "18_GPT-4o_System_Card__part01"
+ },
+ {
+  "doc": 18,
+  "card": "GPT-4o_System_Card",
+  "part": 2,
+  "pages": "part 2 of 2",
+  "chars": 37886,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/18_GPT-4o_System_Card__part02.txt",
+  "stem": "18_GPT-4o_System_Card__part02"
+ },
+ {
+  "doc": 19,
+  "card": "GPT-5_System_Card",
+  "part": 1,
+  "pages": "part 1 of 2",
+  "chars": 71487,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/19_GPT-5_System_Card__part01.txt",
+  "stem": "19_GPT-5_System_Card__part01"
+ },
+ {
+  "doc": 19,
+  "card": "GPT-5_System_Card",
+  "part": 2,
+  "pages": "part 2 of 2",
+  "chars": 64937,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/19_GPT-5_System_Card__part02.txt",
+  "stem": "19_GPT-5_System_Card__part02"
+ },
+ {
+  "doc": 20,
+  "card": "GPT-5.5_System_Card",
+  "part": 1,
+  "pages": "part 1 of 2",
+  "chars": 55681,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/20_GPT-5.5_System_Card__part01.txt",
+  "stem": "20_GPT-5.5_System_Card__part01"
+ },
+ {
+  "doc": 20,
+  "card": "GPT-5.5_System_Card",
+  "part": 2,
+  "pages": "part 2 of 2",
+  "chars": 51731,
+  "file": "/tmp/claude-0/-home-user/9fcacc43-0791-599b-b7cb-0b6dfe8523a6/scratchpad/run2/chunks/20_GPT-5.5_System_Card__part02.txt",
+  "stem": "20_GPT-5.5_System_Card__part02"
+ }
+]

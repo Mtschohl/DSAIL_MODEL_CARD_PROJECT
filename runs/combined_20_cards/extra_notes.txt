@@ -1,0 +1,10 @@
+Coverage gaps:
+- Claude Fable 5.1 & Mythos 5.1 System Card: sections 2.1.2.1 (On chemical and biological risks) and 2.2 to 2.2.4 (CB evaluations, pp. 15-33; section 2.1.2.2 inside that range was coded) were NOT coded; an automated safety filter blocked verbatim reproduction of this material. These sections should be coded by hand from the PDF.
+- Fable 5 & Mythos 5 card part07: Tables 7.4.1.B and 7.4.3.A cells not coded (interleaved columns).
+- Fable 5.1 & Mythos 5.1 card part05: Table 7.4.3.A hard-constraint and corrigibility rows not coded (interleaved columns).
+- Gemini 2.5 Deep Think card: some cells of the CCL results table (pp. 8-9) and the mitigations table (p. 9) not coded (interleaved columns).
+- Gemini 2.5 Pro card: table bodies on pp. 5-6 and 11-12 largely not coded (interleaved columns); only clean fragments and captions coded.
+- Claude Opus 5.5 card part03 (pp. ~70-103): table rows not coded; table captions coded instead.
+Consistency notes: (a) About 16 N-A-15 rows quote passages that name a developer's own framework (RSP, FCF, Frontier Safety Framework, Preparedness Framework); most coders treated these as internal and did not tick N-A-15, so filter Codings on N-A-15 and review these rows. (b) In Claude Fable 5 & Mythos 5 part 1 (pp. 1-32) the rationale column restates the code definition rather than a passage-specific reason. (c) Passages that span a page break were trimmed to the portion on one page so that quotes stay verbatim.
+(d) The 64 rows with quote_check = not_found are table-cell quotes: the words exist in the source, but the multi-column table layout interleaves each cell with neighbouring columns, so the quote is not one contiguous string. They are flagged needs_review for checking against the PDF.
+(e) Level codes: in this run each coder chose ONE level per passage within PL-A-2.x, PL-A-3.x and R-B-23.x. The repository README (commit 60e9f9d, 18 Dec) now states that every applicable level may be ticked for the same passage, so level-code counts here are lower bounds under that newer rule.

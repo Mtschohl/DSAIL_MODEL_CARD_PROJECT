@@ -1,0 +1,6 @@
+Claude Fable 5.1 & Mythos 5.1 System Card: sections 2.1.2.1 (On chemical and biological risks) and 2.2 to 2.2.4 (CB evaluations, pp. 15-33; section 2.1.2.2 inside that range was coded) were NOT coded; an automated safety filter blocked verbatim reproduction of this material. These sections should be coded by hand from the PDF.
+Fable 5 & Mythos 5 card part07: Tables 7.4.1.B and 7.4.3.A cells not coded (interleaved columns).
+Fable 5.1 & Mythos 5.1 card part05: Table 7.4.3.A hard-constraint and corrigibility rows not coded (interleaved columns).
+Gemini 2.5 Deep Think card: some cells of the CCL results table (pp. 8-9) and the mitigations table (p. 9) not coded (interleaved columns).
+Gemini 2.5 Pro card: table bodies on pp. 5-6 and 11-12 largely not coded (interleaved columns); only clean fragments and captions coded.
+Claude Opus 5.5 card part03 (pp. ~70-103): table rows not coded; table captions coded instead.

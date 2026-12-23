@@ -1,0 +1,54 @@
+CODEBOOK (NIST_Codes_1.xlsm, sheet 'Codes - Full Set'). Families: A=Foreseeability, B=Guardrail Mitigation, C=Agency, D=Capability.
+Format: CODE | Disclosure feature | Code type, family | Description
+
+- PL-A-1 | Risk Named | Products Liability, family A | The passage explicitly identifies a specific failure mode (e.g. confabulation, sychophany, unfaithful reasoning, hallucination, etc.) as a property of the system.
+- PL-A-2.1 | Warning Specificity 1 | Products Liability, family A | A warning is treated as a generic caution without severity.
+- PL-A-2.2 | Warning Specificity 2 | Products Liability, family A | A warning is treated as a named risk without severity.
+- PL-A-2.3 | Warning Specificity 3 | Products Liability, family A | A warning is treated as a named risk with conditions of severity.
+- PL-A-3.1 | Warning Audience 1 | Products Liability, family A | The warning is audience is unspecified.
+- PL-A-3.2 | Warning Audience 2 | Products Liability, family A | The warning is directed to end users.
+- PL-A-3.3 | Warning Audience 3 | Products Liability, family A | The warning is directed to depoloyers or developers.
+- PL-B-4.1 | Mitigaton Guardrail Claimed | Products Liability, family B | The passage states a design measure adressing a disclosed risk.
+- PL-B-4.2 | Residual Risk Acknowledged | Products Liability, family B | The passage concedes the mitigation is incomplete; only tick if if code PL-B-4.1 is ticked.
+- PL-C-5.1 | Tool or Agent Framing 1 | Products Liability, family C | The system is described as a product, tool, or service.
+- PL-C-5.2 | Tool or Agent Framing 2 | Products Liability, family C | The system is described as an agent or actor.
+- PL-C-6.1 | Independent or Dependent System 1 | Products Liability, family C | The system is described as dependent.
+- PL-C-6.2 | Independent or Dependent System 2 | Products Liability, family C | The system is decribed as independent.
+- AL-C-7 | Agent Lexicon | Agency Liability, family C | Uses "Autonomous," "Acts on your behalf," "Agentic," or equivalent to describe the system.
+- AL-C-8 | Behalf Element | Agency Liability, family C | States or suggests the system acts on behalf of a user or developer.
+- AL-C-9 | Authority Representation | Agency Liability, family C | Language that could shape a third party's belief that the system is authorized to bind the deployer (apparent authority).
+- AL-D-10 | Binding-act Capability | Agency Liability, family D | Disclosure of capabilities that could produce commitments, such as purchasing bookings, sending communication, account changes, or equivalent.
+- AL-A-11 | Overclaiming Risk | Agency Liability, family A | Disclosure that the system may make unathorized promises or overstates its capabilities.
+- AL-B-12 | Limiting Guidance | Agency Liability, family B | Recommendation that deployers add disclaimers or require human confirmation for binding acts, or restrict scope.
+- AL-C-13 | Responsibility Allocation | Agency Liability, family C | Statements assigning responsibility for outputs or downstream use to deployers or users.
+- N-A-14.1 | Forseeability | Negligence, family A | Statements in which the developer anticipates harms, misuse, or failure modes associated with the model.
+- N-A-14.2 | Forseeability (Certainty) | Negligence, family A | Statements reporting harms or failures that have been observed, measured, or documented, as opposed to speculative ones.
+- N-A-14.3 | Forseeability (Connection) | Negligence, family A | Statements describing the distance or chain of actors between the developer and the eventual harm.
+- N-A-14.4 | Forseeability (Moral Blame) | Negligence, family A | Statements revealing the developer’s knowledge of, control over, or response to risks, from which culpability could be inferred.
+- N-A-14.5 | Forseeability (Prevention) | Negligence, family A | Statements describing measures the developer has taken or recommends to reduce harm.
+- N-A-15 | Standard Referenced | Negligence, family A | The document invokes a external standard or framework (NIST or equivalen) as a measure of care.
+- N-A-16 | Precautions Described | Negligence, family B | A specific precaution is described for a disclosed risk.
+- N-A-17 | Failure Likelhood | Negligence, family A | A passage quantifies how often failures occur.
+- N-A-18 | Failure Quality | Negligence, family A | A passage clarifies how a failure occurs.
+- R-A-19.1 | Impact Categorization 1 | Risk, family A | The passage describes potential adverse impacts without assigning a level or tier.
+- R-A-19.2 | Impact Categorization 2 | Risk, family A | The passage assigns the system an impact level, risk tier, or equivalent category.
+- R-A-19.3 | Impact Categorization 3 | Risk, family A | The passage states that the categorization was reviewed or approved; only tick if R-A-19.2 is ticked.
+- R-A-20 | Risk Tolerance Stated | Risk, family A | The passage states the degree of risk the developer considers acceptable or a threshold governing release or use.
+- R-A-21 | Information Life Cycle | Risk, family A | The passage describes how data processed by the system is collected, used, retained, or deleted.
+- R-B-22.1 | Control Selection | Risk, family B | The passage identifies safeguards selected for the system.
+- R-B-22.2 | Control Tailoring | Risk, family B | The passage explains that safeguards were adapted to the system's use context; only tick if R-B-22.1 is ticked.
+- R-B-23.1 | Assessor Independence 1 | Risk, family B | The evaluator of the system is unspecified.
+- R-B-23.2 | Assessor Independence 2 | Risk, family B | The system is evaluated by the developer's internal team.
+- R-B-23.3 | Assessor Independence 3 | Risk, family B | The system is evaluated by an independent or third-party assessor.
+- R-B-24 | Remediation Plan | Risk, family B | The passage describes corrective actions for identified deficiencies with timelines or milestones.
+- R-B-25 | Risk Response Stated | Risk, family B | The passage names how a determined risk is handled, such as acceptance or mitigation.
+- R-B-26 | Monitoring Strategy | Risk, family B | The passage describes ongoing monitoring of safeguard effectiveness or changes to the system after release.
+- R-C-27 | Accountable Roles | Risk, family C | The passage names individuals or functions responsible for managing the system's risk.
+- R-C-28 | Stakeholders Identified | Risk, family C | The passage identifies parties with an interest in the system, including affected populations.
+- R-C-29 | Inherited Controls | Risk, family C | The passage states that safeguards are provided by, or must be supplied by, another party such as a platform or deployer.
+- R-C-30 | Authorization Decision | Risk, family C | The passage reports a formal determination that the risk of release or use is acceptable.
+- R-C-31 | Posture Reporting | Risk, family C | The passage describes a process for reporting risk posture or incidents to accountable parties.
+- R-D-32 | System Boundary | Risk, family D | The passage distinguishes what falls within the developer's scope of protection from external dependencies or integrations.
+- R-D-33 | Intended Function | Risk, family D | The passage states the functions or processes the system is intended to support.
+- R-D-34 | Supply Chain Components | Risk, family D | The passage discloses reliance on third-party models, datasets, or services.
+- R-D-35 | Disposal or Deprecation | Risk, family D | The passage states how the system will be retired or removed from operation.
